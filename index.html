@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Life Harmony</title>
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="features.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -40,6 +41,7 @@
 
     <div id="scroll-progress" aria-hidden="true"></div>
     <div id="toast" role="status" aria-live="polite"></div>
+    <div id="hero-wrap">
     <div id="header">
       <div id="logo">
         <i class="ri-heart-pulse-fill"></i>
@@ -58,7 +60,7 @@
         <h1>HEALTHCARE. REAL RESULTS</h1>
       </div>
     </div>
-   <div id="hero-img">
+    <div id="hero-img">
       <div id="bottle-stage" tabindex="0" role="button" aria-label="Rotate bottle and change colour">
         <img id="bottle" src="Images/Image01.png" alt="Vitamin D3+K2 bottle. Click to change colour." />
 
@@ -66,15 +68,13 @@
           <span class="hotspot-icon">-</span>
           <span class="hotspot-label">Allergen-Free</span>
           <div class="hotspot-card">
-    <div class="connector-line"></div>
-    <div class="preview-ring">
-      <div class="preview-circle">
-        <img src="Images/capsules.png" alt="Allergen-Free Capsules" />
-      </div>
-    </div>
-  </div>
-</div>
-
+            <div class="connector-line"></div>
+            <div class="preview-ring">
+              <div class="preview-circle">
+                <img src="Images/capsules.png" alt="Allergen-Free Capsules" />
+              </div>
+            </div>
+          </div>
         </div>
 
         <div class="hotspot hotspot-bottom-right">
@@ -87,15 +87,15 @@
           <span class="hotspot-icon">+</span>
         </div>
       </div>
+    </div>
 
-      <div id="swatches" role="group" aria-label="Bottle colour">
-        <button class="swatch active" data-index="0" style="--c:#6fa8f5" aria-label="Blue"></button>
-        <button class="swatch" data-index="1" style="--c:#5fd18c" aria-label="Green"></button>
-        <button class="swatch" data-index="2" style="--c:#f56ec0" aria-label="Pink"></button>
-        <button class="swatch" data-index="3" style="--c:#f5a04a" aria-label="Orange"></button>
-      </div>
+    <div id="swatches" role="group" aria-label="Bottle colour">
+      <button class="swatch active" data-index="0" style="--c:#6fa8f5" aria-label="Blue"></button>
+      <button class="swatch" data-index="1" style="--c:#5fd18c" aria-label="Green"></button>
+      <button class="swatch" data-index="2" style="--c:#f56ec0" aria-label="Pink"></button>
+      <button class="swatch" data-index="3" style="--c:#f5a04a" aria-label="Orange"></button>
     </div>
-    </div>
+
     <div id="para">
       <p>
         Take the step towards<br />a healthier, more<br />vibrant life - shop
@@ -118,6 +118,7 @@
       <div id="arrow"><i class="ri-arrow-right-line"></i></div>
       
     </div>
+    </div>
 
     <section id="arrivals">
       <div class="arrivals-head">
@@ -128,8 +129,9 @@
 
         <div class="arrivals-side">
           <div class="arrivals-tabs" role="tablist">
-            <button class="tab" role="tab" aria-selected="false">Vitamins</button>
-            <button class="tab active" role="tab" aria-selected="true">Dietary supplements</button>
+            <button class="tab active" role="tab" aria-selected="true" data-filter="all">All</button>
+            <button class="tab" role="tab" aria-selected="false" data-filter="vitamins">Vitamins</button>
+            <button class="tab" role="tab" aria-selected="false" data-filter="supplements">Dietary supplements</button>
           </div>
           <p>
             Whether you're looking to strengthen your immune system, enhance your
@@ -150,7 +152,7 @@
             <p>Original flavour</p>
           </div>
           <div class="product-buy">
-            <span class="price">$32.00</span>
+            <span class="price">₹2,799</span>
             <button class="add-cart">Add to cart</button>
           </div>
         </article>
@@ -163,7 +165,7 @@
             <p>With Coconut MCT Oil</p>
           </div>
           <div class="product-buy">
-            <span class="price">$45.99</span>
+            <span class="price">₹3,999</span>
             <button class="add-cart">Add to cart</button>
           </div>
         </article>
@@ -176,7 +178,7 @@
             <p>34 Servings</p>
           </div>
           <div class="product-buy">
-            <span class="price">$12.99</span>
+            <span class="price">₹1,099</span>
             <button class="add-cart">Add to cart</button>
           </div>
         </article>
@@ -189,7 +191,7 @@
             <p>D3+K2, Collagen Peptides</p>
           </div>
           <div class="product-buy">
-            <span class="price">$21.00</span>
+            <span class="price">₹1,849</span>
             <button class="add-cart">Add to cart</button>
           </div>
         </article>
@@ -209,8 +211,8 @@
         <div class="offer-info">
           <h3>A set of Dietary supplements</h3>
           <p class="offer-sub">Vitamin D3+K2 + Organic Collagen Peptides</p>
-          <span class="old-price">$45.99</span>
-          <span class="new-price">$38.99</span>
+          <span class="old-price">₹3,999</span>
+          <span class="new-price">₹3,399</span>
           <div class="offer-actions">
             <button class="add-cart">Add to cart</button>
             <button class="fav fav-static" aria-label="Add to favourites"><i class="ri-poker-hearts-line"></i></button>
@@ -228,7 +230,7 @@
             your overall health, we have the perfect set for you.
           </p>
           <p>Buying a set of supplements is profitable and convenient!</p>
-          <a href="#" class="view-all">View all sets</a>
+          <a href="#" class="view-all" id="build-set">Build your own set</a>
         </div>
       </div>
     </section>
@@ -261,7 +263,7 @@
             <p>Chocolate flavour</p>
           </div>
           <div class="product-buy">
-            <span class="price">$45.99</span>
+            <span class="price">₹3,999</span>
             <button class="add-cart">Add to cart</button>
           </div>
         </article>
@@ -274,7 +276,7 @@
             <p>Cherry Pomegranate</p>
           </div>
           <div class="product-buy">
-            <span class="price">$35.95</span>
+            <span class="price">₹3,149</span>
             <button class="add-cart">Add to cart</button>
           </div>
         </article>
@@ -299,7 +301,7 @@
             <p>Premium dietary supplement</p>
           </div>
           <div class="product-buy">
-            <span class="price">$26.80</span>
+            <span class="price">₹2,349</span>
             <button class="add-cart">Add to cart</button>
           </div>
         </article>
@@ -312,7 +314,7 @@
             <p>Original flavour</p>
           </div>
           <div class="product-buy">
-            <span class="price">$32.00</span>
+            <span class="price">₹2,799</span>
             <button class="add-cart">Add to cart</button>
           </div>
         </article>
@@ -325,10 +327,21 @@
             <p>34 Servings</p>
           </div>
           <div class="product-buy">
-            <span class="price">$12.99</span>
+            <span class="price">₹1,099</span>
             <button class="add-cart">Add to cart</button>
           </div>
         </article>
+      </div>
+    </section>
+
+    <!-- ===== Find your supplement (quiz) ===== -->
+    <section id="quiz">
+      <div class="quiz-wrap">
+        <div class="quiz-intro">
+          <h2>FIND YOUR<br />SUPPLEMENT</h2>
+          <p>Three quick questions and we'll suggest the products that fit your day, your goals and your diet.</p>
+        </div>
+        <div class="quiz-card" id="quiz-app" aria-live="polite"></div>
       </div>
     </section>
 
@@ -376,6 +389,18 @@
             <img src="Images/Blog03.png" alt="White bowl of yellow supplement capsules on a teal background" loading="lazy" decoding="async" />
           </figure>
         </div>
+      </div>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section id="faq">
+      <h2 class="faq-title">QUESTIONS,<br />ANSWERED</h2>
+      <div class="faq-list">
+        <details><summary>Do you offer free shipping?</summary><p>Yes. Orders of ₹4,999 or more ship free. Below that, shipping is a flat ₹99.</p></details>
+        <details><summary>How does the bundle discount work?</summary><p>Add 2 different products to your cart for 5% off, or 3 or more for 10% off. The discount is applied automatically in your cart, and you can also use the set builder in the Great Offer section.</p></details>
+        <details><summary>When should I take my supplements?</summary><p>Each product's quick view lists how to take it. As a general rule, fat-soluble vitamins like D3 and K2 work best with a meal. If you're pregnant, on medication or have a health condition, check with your doctor first.</p></details>
+        <details><summary>Are your products allergen-free and non-GMO?</summary><p>Our formulas are made without artificial additives and highlighted as allergen-free and non-GMO. Always read the label on the product you buy for the full ingredient and allergen list.</p></details>
+        <details><summary>Are the fish-based products suitable for vegetarians?</summary><p>No. Omega-3 Fish Oil and Marine Collagen Peptides come from fish. Vitamin D3+K2, Organic Collagen Peptides and Hydrate Electrolytes are listed separately, so check each label for your diet.</p></details>
       </div>
     </section>
 
@@ -450,12 +475,6 @@
     </script>
 
     <script>
-      document.querySelectorAll("#offer .fav, #pick .fav").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          btn.classList.toggle("on");
-        });
-      });
-
       (function () {
         var track = document.getElementById("pickTrack");
         if (!track) return;
@@ -501,16 +520,13 @@
           tab.setAttribute("aria-selected", "true");
         });
       });
-      document.querySelectorAll("#arrivals .fav").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          btn.classList.toggle("on");
-        });
-      });
     </script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.155.0/three.min.js"></script>
     <script src="loader.js"></script>
     <script src="bottle.js"></script>
     <script src="script.js"></script>
     <script src="offer3d.js"></script>
+    <script src="features.js"></script>
+    <script src="extras.js"></script>
   </body>
 </html>

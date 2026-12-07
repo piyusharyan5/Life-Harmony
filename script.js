@@ -416,6 +416,7 @@ initBottle3D();
 
 
 document.querySelectorAll(".hotspot").forEach((hotspot) => {
+  hotspot.addEventListener("pointerdown", (e) => e.stopPropagation());   // hotspots sit inside the stage: don't start a drag or change colour
   hotspot.addEventListener("click", (e) => {
     e.stopPropagation();
     const card = hotspot.querySelector(".hotspot-card");
@@ -427,67 +428,6 @@ document.querySelectorAll(".hotspot").forEach((hotspot) => {
     icon.textContent = isOpen ? "+" : "−";
   });   
 });
-
-document.getElementById("newsletter").addEventListener("submit", function (e) {
-        e.preventDefault();
-        document.getElementById("newsletterMsg").textContent = "Thanks for subscribing!";
-        e.target.reset();
-      });
-
-      document.querySelectorAll("#offer .fav, #pick .fav").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          btn.classList.toggle("on");
-        });
-      });
-
-      (function () {
-        var track = document.getElementById("pickTrack");
-        if (!track) return;
-        var items = track.querySelectorAll(".pick-item");
-        var now = document.getElementById("pickNow");
-        var total = document.getElementById("pickTotal");
-
-        function step() {
-          if (items.length < 2) return track.clientWidth;
-          return items[1].offsetLeft - items[0].offsetLeft;
-        }
-        function visible() {
-          return Math.max(1, Math.round(track.clientWidth / step()));
-        }
-        function pages() {
-          return Math.max(1, items.length - visible() + 1);
-        }
-        function update() {
-          total.textContent = pages();
-          var i = Math.round(track.scrollLeft / step()) + 1;
-          now.textContent = Math.min(pages(), Math.max(1, i));
-        }
-        document.getElementById("pickPrev").addEventListener("click", function () {
-          track.scrollBy({ left: -step(), behavior: "smooth" });
-        });
-        document.getElementById("pickNext").addEventListener("click", function () {
-          track.scrollBy({ left: step(), behavior: "smooth" });
-        });
-        track.addEventListener("scroll", update);
-        window.addEventListener("resize", update);
-        update();
-      })();
-
-      document.querySelectorAll("#arrivals .tab").forEach(function (tab) {
-        tab.addEventListener("click", function () {
-          document.querySelectorAll("#arrivals .tab").forEach(function (t) {
-            t.classList.remove("active");
-            t.setAttribute("aria-selected", "false");
-          });
-          tab.classList.add("active");
-          tab.setAttribute("aria-selected", "true");
-        });
-      });
-      document.querySelectorAll("#arrivals .fav").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          btn.classList.toggle("on");
-        });
-      });
 
 /* ---------- Extra polish: scroll progress, reveals, cart counter, card tilt ---------- */
 (function () {
@@ -518,25 +458,7 @@ document.getElementById("newsletter").addEventListener("submit", function (e) {
     });
   }
 
-  /* add to cart: counter bump + toast */
-  var count = 0, countEl = document.getElementById("cart-count"), toast = document.getElementById("toast"), tt;
-  document.addEventListener("click", function (e) {
-    var btn = e.target.closest(".add-cart");
-    if (!btn) return;
-    count++;
-    countEl.textContent = count;
-    countEl.classList.add("show");
-    var cart = document.getElementById("cart");
-    cart.classList.remove("bump"); void cart.offsetWidth; cart.classList.add("bump");
-    var card = btn.closest(".product-card, .offer-info");
-    var name = card && card.querySelector("h4, h3");
-    toast.textContent = (name ? name.textContent.trim() : "Item") + " added to cart";
-    toast.classList.add("on");
-    clearTimeout(tt);
-    tt = setTimeout(function () { toast.classList.remove("on"); }, 1900);
-    btn.textContent = "Added ✓";
-    setTimeout(function () { btn.textContent = "Add to cart"; }, 1400);
-  });
+  /* add to cart, favourites and wishlist are handled in features.js */
 
   /* gentle 3D tilt on product cards (mouse only) */
   if (!reduce && window.matchMedia("(hover: hover)").matches) {
