@@ -212,6 +212,7 @@
         var p = btn.dataset.pid ? catalog[btn.dataset.pid] : readProduct(btn);
         if (!p) return;
         addToCart(p);
+        if (window.LH && LH.fly) LH.fly(btn);
         toast(p.name + " added to cart");
         if (btn.classList.contains("add-cart")) {
             btn.textContent = "Added ✓";

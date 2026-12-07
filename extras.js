@@ -70,7 +70,7 @@
             '<div class="qv-actions"><button class="btn-dark" id="qv-add">Add to cart</button>' +
             '<button class="fav' + (LH.isFav(id) ? " on" : "") + '" id="qv-fav" aria-label="Add to wishlist"><i class="ri-poker-hearts-line"></i></button></div></div></div>';
         qv.body.querySelector("#qv-add").onclick = function () {
-            LH.addToCart(p); LH.toast(p.name + " added to cart"); qv.close(); LH.openDrawer("cart");
+            var self = this; LH.addToCart(p); if (LH.fly) LH.fly(self); LH.toast(p.name + " added to cart"); qv.close(); LH.openDrawer("cart");
         };
         qv.body.querySelector("#qv-fav").onclick = function (e) {
             var on = LH.toggleFav(id); e.currentTarget.classList.toggle("on", on);

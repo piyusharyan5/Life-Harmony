@@ -405,8 +405,51 @@ function initBottle3D() {
     });
     swatches.forEach((d) => d.addEventListener("click", () => spinTo(Number(d.dataset.index))));
 
-    (function render() {
-        bottle.rotation.y = rotY;
+    // ----- Scroll-driven motion, mouse parallax and floating capsules -----
+    // As you scroll down the hero the bottle turns, leans and drifts; capsules orbit it faster the further you go.
+    const FXC = [0x5b97e6, 0xf27fb4, 0x58c98a, 0xf3a24f, 0xf4f2f6, 0x5b97e6];
+    const fxGeo = new THREE.CapsuleGeometry(0.055, 0.14, 8, 20);
+    const fxCaps = FXC.map((col, i) => {
+        const m = new THREE.Mesh(fxGeo, new THREE.MeshPhysicalMaterial({
+            color: col, roughness: 0.2, clearcoat: 1, clearcoatRoughness: 0.04, envMapIntensity: 1.4,
+            emissive: new THREE.Color(col).multiplyScalar(0.15),
+        }));
+        scene.add(m);
+        return { m, a0: (i / FXC.length) * TAU, yb: ((i % 3) - 1) * 0.55, ph: i * 1.3 };
+    });
+    const heroWrap = document.getElementById("hero-wrap");
+    let scrollP = 0, sRot = 0, sTilt = 0, sDrop = 0, sOrbit = 0, tpx = 0, tpy = 0, px = 0, py = 0;
+    const clamp01 = (v) => Math.min(1, Math.max(0, v));
+    const readScroll = () => { const h = (heroWrap ? heroWrap.offsetHeight : window.innerHeight) || 1; scrollP = clamp01(window.scrollY / h); };
+    window.addEventListener("scroll", readScroll, { passive: true });
+    window.addEventListener("resize", readScroll);
+    readScroll();
+    if (heroWrap) {
+        heroWrap.addEventListener("pointermove", (e) => { tpx = (e.clientX / window.innerWidth - 0.5) * 2; tpy = (e.clientY / window.innerHeight - 0.5) * 2; });
+        heroWrap.addEventListener("pointerleave", () => { tpx = tpy = 0; });
+    }
+
+    (function render(now) {
+        const t = (now || performance.now()) / 1000, k = reduceMotion.matches ? 0 : 1;
+        const e = scrollP * scrollP * (3 - 2 * scrollP);                 // eased scroll progress
+        sRot += (e * Math.PI * 1.5 * k - sRot) * 0.08;                    // 3/4 turn over the hero
+        sTilt += (e * -0.28 * k - sTilt) * 0.08;
+        sDrop += (e * k - sDrop) * 0.08;
+        sOrbit += (scrollP * 5 * k - sOrbit) * 0.06;
+        px += (tpx - px) * 0.06; py += (tpy - py) * 0.06;
+
+        bottle.rotation.y = rotY + sRot + px * 0.22 * k;
+        bottle.rotation.x = sTilt + py * 0.07 * k;
+        bottle.position.y = -sDrop * 0.45;
+        bottle.scale.setScalar(1 - sDrop * 0.12);
+        shadow.material.opacity = 1 - sDrop * 0.75;
+
+        fxCaps.forEach((c, i) => {
+            const a = c.a0 + t * 0.28 * k + sOrbit;
+            c.m.position.set(Math.cos(a) * 0.82, c.yb + Math.sin(a * 1.3 + c.ph) * 0.08 - sDrop * 0.45, Math.sin(a) * 0.75 + 0.05);
+            c.m.rotation.set(t * 0.6 * k + c.ph, t * 0.4 * k, a);
+        });
+
         renderer.render(scene, camera);
         requestAnimationFrame(render);
     })();
